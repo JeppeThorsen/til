@@ -1,5 +1,5 @@
 import requests
 
-x = requests.get('https://www.example.com')
+r = requests.get('https://api.github.com')
 
-print(x.text)
+print(r.status_code)
