@@ -1,12 +1,21 @@
 import requests
 
+import os
+from dotenv import load_dotenv
+
 from requests.exceptions import HTTPError
 
-SITES = ['https://httpbin.org',
-    'https://httpbin.org/status/200',
-    'http://httpbin.org/status/218',
-    'https://httpbin.org/status/400',
-    'https://httpbin.org/status/418']
+def extract_sites() -> list:
+    load_dotenv()
+    sites_string = str(os.getenv('SITES'))
+    print(f'sites_string is {sites_string}')
+    sites_list = sites_string.split(',')
+    print(f'sites_list is {sites_list}')
+    return sites_list
+
+print('calling extract_sites now...')
+SITES = extract_sites()
+
 
 def reach_sites(SITES: list) -> None:
     for site in SITES:
@@ -22,6 +31,6 @@ def reach_sites(SITES: list) -> None:
 
         else:
             print('Success!')
-            print(f'Text on fetched site is {response.text}')
+            print(f'{site} uses {response.encoding} encoding.')
 
 reach_sites(SITES)
