@@ -6,7 +6,9 @@ from dotenv import load_dotenv
 import sys
 
 def extract_sites(VAR: str) -> list | None: # extract sites from .env
+
     load_dotenv()
+
     sites_string = os.getenv(VAR)
 
     if not sites_string:
