@@ -3,34 +3,34 @@ import requests
 import os
 from dotenv import load_dotenv
 
-from requests.exceptions import HTTPError
+import sys
 
-def extract_sites() -> list:
+def extract_sites(VAR: str) -> list | None: # extract sites from .env
     load_dotenv()
-    sites_string = str(os.getenv('SITES'))
-    print(f'sites_string is {sites_string}')
+    sites_string = os.getenv(VAR)
+
+    if not sites_string:
+        raise sys.exit('VAR must contain at least one valid URL') # if triggered, payload from .env is not valid, exit
+
     sites_list = sites_string.split(',')
-    print(f'sites_list is {sites_list}')
+
+    print(f'list of sites is {sites_list}')
+
     return sites_list
 
-print('calling extract_sites now...')
-SITES = extract_sites()
 
-
-def reach_sites(SITES: list) -> None:
+def check_sites(SITES: list) -> None: # GET on sites from .env
     for site in SITES:
         try:
             response = requests.get(site) # fetch site
             response.raise_for_status() # success on 100-399, exceptions above
 
-        except HTTPError as http_err: # handle HTTP codes 400 and above
-            print(f'HTTP error occurred: {http_err}')
-
-        except Exception as err: # handle other errors
-            print(f'Another error occurred: {err}')
+        except requests.RequestException as requests_err:
+            print(f'Requests error encountered as {requests_err}')
 
         else:
-            print('Success!')
-            print(f'{site} uses {response.encoding} encoding.')
+            print(f'Site {site} is up, fetch returned code {response.status_code}')
 
-reach_sites(SITES)
+SITES = extract_sites('VALIDS')
+
+check_sites(SITES)
