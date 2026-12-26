@@ -42,5 +42,5 @@ main()
 
 
 """
-Goal: make a tool to let the user enter a number, then pick to and from currencies, and get the resulting exchange rate with converted number
+Goal: implement tests to verify that code works before refactoring.
 """
